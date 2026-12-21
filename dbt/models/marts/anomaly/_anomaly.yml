@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_anomaly_event
+    description: Detected events (operational detectors + billing audit) matched to ground truth.
+    columns:
+      - name: anomaly_event_key
+        data_tests: [unique, not_null]
+      - name: anomaly_type_key
+        data_tests:
+          - relationships: {to: ref('dim_anomaly_type'), field: anomaly_type_key}
+  - name: fct_daily_anomaly_score
+    data_tests:
+      - unique_combination: {columns: ['station_key', 'date_key']}
+  - name: mart_detection_scorecard
+    description: Precision, recall and delay per anomaly type, against the injected ground truth.

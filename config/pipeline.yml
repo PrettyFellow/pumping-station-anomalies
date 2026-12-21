@@ -1,0 +1,31 @@
+# Pipeline configuration. Every path is relative to the repository root unless absolute.
+# PUMPWATCH_DATA_DIR overrides paths.root (Docker uses a named volume at /workspace/data).
+
+period:
+  start: "2025-01-01"   # inclusive, local date (Europe/Lisbon)
+  end: "2025-12-31"     # inclusive
+
+timezone: Europe/Lisbon
+
+paths:
+  root: data
+  landing: data/landing
+  bronze: data/bronze
+  silver: data/silver
+  quarantine: data/quarantine
+  warehouse: data/warehouse.duckdb
+  reports: reports
+
+sources:
+  omie:
+    # OMIE day-ahead marginal price, Portuguese zone. Hourly until 2025-09-30, 15-minute after.
+    url: "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbcpt&filename=marginalpdbcpt_{yyyymmdd}.1"
+  open_meteo:
+    url: "https://archive-api.open-meteo.com/v1/archive"
+    variables: [temperature_2m, precipitation, relative_humidity_2m]
+  holidays:
+    url: "https://date.nager.at/api/v3/PublicHolidays/{year}/PT"
+
+synthetic:
+  seed: 42
+  datalogger_step_minutes: 5

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pumpwatch"
+version = "0.1.0"
+description = "Energy billing + datalogger integration to detect errors and operational anomalies in water pumping stations."
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6",
+  "requests>=2.31",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=16",
+  "duckdb>=1.1",
+  "scikit-learn>=1.4",
+  "matplotlib>=3.8",
+  "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+spark = ["pyspark>=4.0,<4.1"]
+dbt = ["dbt-duckdb>=1.9"]
+databricks = ["dbt-databricks>=1.9"]
+orchestration = ["dagster>=1.9", "dagster-webserver>=1.9", "dagster-dbt>=0.25"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pumpwatch = "pumpwatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

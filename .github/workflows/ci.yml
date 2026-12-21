@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline:
+    name: lint, tests, full pipeline, scorecard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[spark,dbt,orchestration,dev]"
+      - name: Lint
+        run: ruff check src tests orchestration
+      - name: Unit tests (incl. PySpark)
+        run: pytest -q
+      - name: Download public data (3 months) and generate synthetic operations
+        run: |
+          pumpwatch ingest --start 2025-01-01 --end 2025-03-31
+          pumpwatch generate --start 2025-01-01 --end 2025-03-31
+      - name: Bronze -> silver -> dbt (with tests) -> detection -> report
+        run: pumpwatch all --start 2025-01-01 --end 2025-03-31
+      - name: Dagster definitions load
+        run: python -c "import orchestration.definitions as d; print(len(d.defs.resolve_asset_graph().get_all_asset_keys()))"

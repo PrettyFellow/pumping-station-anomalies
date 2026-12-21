@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+.dagster_home/
+.env
+spark-warehouse/
+metastore_db/
+derby.log

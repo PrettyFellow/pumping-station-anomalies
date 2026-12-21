@@ -1,0 +1,5 @@
+tariff_period_code,tariff_period_name_pt,tariff_period_name_en,price_rank,is_outside_vazio
+P,Ponta,Peak,1,true
+C,Cheias,Shoulder,2,true
+VN,Vazio normal,Off-peak,3,false
+SV,Super vazio,Super off-peak,4,false

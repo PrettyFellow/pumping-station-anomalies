@@ -1,0 +1,18 @@
+anomaly_type_code,domain,anomaly_type_name,detection_method,recommended_action
+pump_degradation,operational,Pump efficiency degradation (wear),Specific energy of a pump running alone vs its own baseline; head falls with it,Plan impeller inspection or pump overhaul
+leak,operational,Network leak or burst downstream,Minimum night demand (mass balance) vs baseline,Send leak detection crew to the supply zone
+scheduling_fault,operational,Pumping in ponta (tariff schedule lost),Share of pumped energy in ponta vs baseline,Restore PLC level setpoints per tariff period
+pump_unavailable,operational,Pump out of service,A pump with zero run hours for days while the station pumps,Check protection trip and repair
+capacitor_bank_failure,operational,Power factor correction failure,Reactive/active energy ratio on the grid meter,Inspect capacitor bank; reactive energy is being billed
+flow_sensor_drift,data_quality,Flow meter drift,Flow per pump-hour drops while power and pressure stay normal,Recalibrate or replace the flow meter
+power_meter_scaling,data_quality,Datalogger power misconfigured,Datalogger energy vs utility meter energy ratio,Fix CT ratio / scaling in the datalogger
+sensor_flatline,data_quality,Frozen sensor value,Flow constant to two decimals for hours while pumps switch,Check sensor and logger input
+duplicate_invoice,billing,Invoice billed twice,Same delivery point and period on two invoices,Claim credit note from supplier
+period_overlap,billing,Billing periods overlap,Invoice period starts before the previous one ended,Claim credit for the overlapping days
+missing_invoice,billing,Month not invoiced,No invoice covers a month with metered consumption,Request the invoice and accrue the cost
+estimated_reading,billing,Invoice based on an estimate,Reading type estimated,Check the correction on the next invoice
+energy_mismatch,billing,Invoiced energy differs from metered,Invoiced kWh vs utility meter load curve,Claim correction
+wrong_tariff_split,billing,Energy split across tariff periods wrong,Per-period kWh vs load curve classified with the ERSE cycle,Claim correction
+price_mismatch,billing,Unit price differs from contract,Unit price vs contract terms (and OMIE for indexed contracts),Claim correction
+contracted_power_not_updated,billing,Contracted power billed differs from contract,Billed kW vs contract version valid in the period,Claim correction and confirm the contract change
+arithmetic_error,billing,Invoice totals do not add up,Line amounts vs net vs VAT vs total,Reject the invoice

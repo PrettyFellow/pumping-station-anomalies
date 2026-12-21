@@ -1,0 +1,24 @@
+# Databricks Asset Bundle (Databricks Free Edition works). See docs/DATABRICKS.md.
+#   databricks auth login --host https://<your-workspace>.cloud.databricks.com
+#   databricks bundle deploy && databricks bundle run pumpwatch_pipeline
+bundle:
+  name: pumping_station_anomalies
+
+include:
+  - databricks/resources/*.yml
+
+sync:
+  exclude:
+    - data/**
+    - .venv/**
+    - dbt/target/**
+    - .dagster_home/**
+
+variables:
+  catalog:
+    default: workspace
+
+targets:
+  dev:
+    mode: development
+    default: true

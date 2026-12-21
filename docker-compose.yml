@@ -1,0 +1,30 @@
+x-base: &base
+  build: .
+  image: pumping-station-anomalies:latest
+  volumes:
+    - ./:/workspace
+    # data in a Docker volume (Linux filesystem): faster than the Windows bind mount
+    - pumpwatch-data:/workspace/data
+  environment:
+    PUMPWATCH_DATA_DIR: /workspace/data
+    SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-1536m}
+    DUCKDB_MEMORY_LIMIT: ${DUCKDB_MEMORY_LIMIT:-1GB}
+  mem_limit: ${PUMPWATCH_MEM_LIMIT:-3g}
+
+services:
+  app:
+    <<: *base
+    command: bash
+
+  dagster:
+    <<: *base
+    command: bash -c "mkdir -p .dagster_home && dagster dev -h 0.0.0.0 -p 3000 -m orchestration.definitions"
+    ports: ["127.0.0.1:3000:3000"]
+
+  dbt-docs:
+    <<: *base
+    command: bash -c "cd dbt && dbt docs generate --profiles-dir . && dbt docs serve --profiles-dir . --port 8080 --host 0.0.0.0 --no-browser"
+    ports: ["127.0.0.1:8080:8080"]
+
+volumes:
+  pumpwatch-data:

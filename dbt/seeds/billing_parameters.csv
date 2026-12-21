@@ -1,0 +1,7 @@
+parameter,value,unit,description
+contracted_power_price,0.0350,EUR/kW/day,Contracted power charge
+peak_power_price,0.3100,EUR/kW/day,Charge on average power during ponta hours
+reactive_price,0.0290,EUR/kvarh,Inductive reactive energy above the free allowance outside vazio
+reactive_free_ratio,0.30,kvarh/kWh,Free allowance (tan phi) outside vazio
+excise_rate,0.0010,EUR/kWh,IEC excise tax
+vat_rate,0.23,ratio,VAT on the whole invoice

@@ -1,0 +1,50 @@
+name: pumpwatch
+version: "0.1.0"
+config-version: 2
+profile: pumpwatch
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  start_date: "2025-01-01"
+  end_date: "2025-12-31"
+  local_tz: "Europe/Lisbon"
+  # Billing audit tolerances
+  energy_tolerance_pct: 2.0        # invoiced vs metered kWh, whole invoice
+  split_tolerance_pct: 5.0         # per tariff period
+  price_tolerance_pct: 0.5         # unit price vs contract terms
+  amount_tolerance_eur: 0.05       # rounding
+
+models:
+  pumpwatch:
+    staging:
+      +tags: ["core"]
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +tags: ["core"]
+      +materialized: table
+      +schema: intermediate
+    marts:
+      core:
+        +tags: ["core"]
+        +materialized: table
+        +schema: core
+      analytics:
+        +tags: ["core"]
+        +materialized: table
+        +schema: analytics
+      anomaly:
+        +materialized: table
+        +schema: anomaly
+        +tags: ["anomaly"]
+
+seeds:
+  pumpwatch:
+    +tags: ["core"]
+    +schema: reference

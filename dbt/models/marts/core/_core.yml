@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar of the analysis period with Portuguese public holidays.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: dim_time_of_day
+    description: The 96 quarter hours of a local day.
+    columns:
+      - name: time_key
+        data_tests:
+          - unique
+          - not_null
+          - accepted_range: {min_value: 0, max_value: 95}
+  - name: dim_tariff_period
+    description: ERSE tariff periods (ponta, cheias, vazio normal, super vazio).
+    columns:
+      - name: tariff_period_key
+        data_tests: [unique, not_null]
+  - name: dim_station
+    description: Pumping stations (synthetic, fictional utility).
+    columns:
+      - name: station_key
+        data_tests: [unique, not_null]
+      - name: station_code
+        data_tests: [unique, not_null]
+      - name: cpe
+        data_tests: [unique, not_null]
+  - name: dim_pump
+    columns:
+      - name: pump_key
+        data_tests: [unique, not_null]
+      - name: station_key
+        data_tests:
+          - relationships: {to: ref('dim_station'), field: station_key}
+  - name: dim_contract
+    description: SCD type 2 supply contracts, one row per version.
+    data_tests:
+      - no_overlapping_versions
+    columns:
+      - name: contract_key
+        data_tests: [unique, not_null]
+      - name: pricing
+        data_tests:
+          - accepted_values: {values: ['fixed', 'indexed']}
+  - name: dim_supplier
+    columns:
+      - name: supplier_key
+        data_tests: [unique, not_null]
+  - name: dim_anomaly_type
+    columns:
+      - name: anomaly_type_key
+        data_tests: [unique, not_null]
+      - name: domain
+        data_tests:
+          - accepted_values: {values: ['operational', 'data_quality', 'billing']}
+
+  - name: fct_station_15min
+    description: >
+      Station x 15-minute interval. Datalogger, utility meter, OMIE price, weather and
+      contract in one row: the integration point of the project.
+    data_tests:
+      - unique_combination: {columns: ['station_key', 'interval_start_utc']}
+    columns:
+      - name: station_key
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_station'), field: station_key}
+      - name: date_key
+        data_tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: time_key
+        data_tests:
+          - relationships: {to: ref('dim_time_of_day'), field: time_key}
+      - name: tariff_period_key
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_tariff_period'), field: tariff_period_key}
+      - name: contract_key
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_contract'), field: contract_key}
+      - name: grid_kwh
+        data_tests:
+          - not_null
+          - accepted_range: {min_value: 0}
+      - name: omie_price_eur_mwh
+        data_tests: [not_null]
+      - name: logger_samples
+        data_tests:
+          - accepted_range: {min_value: 0, max_value: 3}
+
+  - name: fct_station_daily
+    data_tests:
+      - unique_combination: {columns: ['station_key', 'date_key']}
+  - name: fct_pump_daily
+    data_tests:
+      - unique_combination: {columns: ['pump_key', 'date_key']}
+    columns:
+      - name: run_hours
+        data_tests:
+          - accepted_range: {min_value: 0, max_value: 25}
+  - name: fct_invoice
+    columns:
+      - name: invoice_number
+        data_tests: [unique, not_null]
+      - name: contract_key
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_contract'), field: contract_key}
+  - name: fct_invoice_line
+    data_tests:
+      - unique_combination: {columns: ['invoice_number', 'line_no']}
+    columns:
+      - name: invoice_number
+        data_tests:
+          - relationships: {to: ref('fct_invoice'), field: invoice_number}
+      - name: line_type
+        data_tests:
+          - accepted_values:
+              values: ['active_energy', 'adjustment', 'contracted_power', 'peak_hour_power',
+                       'reactive_energy', 'excise_tax']

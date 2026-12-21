@@ -1,0 +1,38 @@
+version: 2
+
+# Silver tables written by Spark. Locally they are parquet folders (external_location);
+# on Databricks they are Delta tables in <catalog>.pumpwatch_silver.
+sources:
+  - name: silver
+    schema: pumpwatch_silver
+    config:
+      external_location: "read_parquet('{{ env_var('PUMPWATCH_DATA_DIR', '../data') }}/silver/{name}/*.parquet')"
+    tables:
+      - name: telemetry_5min
+        description: Datalogger samples, both vendors conformed (UTC, m3/h, bar, m, kW).
+      - name: pump_status_5min
+      - name: meter_15min
+        description: Utility meter load curve (kWh, kvarh) per delivery point (CPE).
+      - name: invoice_header
+      - name: invoice_line
+      - name: market_price_15min
+        description: OMIE day-ahead marginal price, Portuguese zone (real public data).
+      - name: weather_hourly
+        description: Open-Meteo historical weather per station (real public data).
+      - name: holidays
+      - name: stations
+      - name: pumps
+      - name: contracts
+      - name: gt_incidents
+        description: GROUND TRUTH of the synthetic operational anomalies. Used only to score detection.
+      - name: gt_billing_errors
+        description: GROUND TRUTH of the synthetic billing errors. Used only to score detection.
+  - name: detections
+    schema: pumpwatch_detections
+    config:
+      external_location: "read_parquet('{{ env_var('PUMPWATCH_DATA_DIR', '../data') }}/detections/{name}.parquet')"
+    tables:
+      - name: operational_events
+        description: Events found by the Python detectors (pumpwatch.detect), one row per event.
+      - name: daily_scores
+        description: Daily anomaly scores per station and detector (Isolation Forest + rules).

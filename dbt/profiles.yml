@@ -1,0 +1,19 @@
+# duckdb (default): local warehouse file. databricks: Databricks Free Edition SQL warehouse.
+pumpwatch:
+  target: "{{ env_var('DBT_TARGET', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('PUMPWATCH_DATA_DIR', '../data') }}/warehouse.duckdb"
+      threads: 4
+      settings:
+        TimeZone: UTC
+        memory_limit: "{{ env_var('DUCKDB_MEMORY_LIMIT', '1GB') }}"
+    databricks:
+      type: databricks
+      catalog: "{{ env_var('PUMPWATCH_UC_CATALOG', 'workspace') }}"
+      schema: pumpwatch
+      host: "{{ env_var('DBT_DATABRICKS_HOST', 'set-DBT_DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DBT_DATABRICKS_HTTP_PATH', 'set-DBT_DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN', 'set-DATABRICKS_TOKEN') }}"
+      threads: 4

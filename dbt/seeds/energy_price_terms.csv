@@ -1,0 +1,9 @@
+pricing,tariff_period_code,fixed_energy_eur_kwh,access_tariff_eur_kwh,index_loss_factor,index_margin_eur_kwh
+fixed,P,0.2150,,,
+fixed,C,0.1720,,,
+fixed,VN,0.1210,,,
+fixed,SV,0.1080,,,
+indexed,P,,0.0480,1.08,0.0090
+indexed,C,,0.0290,1.08,0.0090
+indexed,VN,,0.0105,1.08,0.0090
+indexed,SV,,0.0090,1.08,0.0090
