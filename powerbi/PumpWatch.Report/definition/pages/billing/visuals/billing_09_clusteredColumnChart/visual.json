@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "billing_09_clusteredColumnChart",
+  "position": {
+    "x": 648,
+    "y": 190,
+    "z": 9000,
+    "height": 254,
+    "width": 616,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Year-month"
+                }
+              },
+              "queryRef": "Calendar.Year-month",
+              "nativeQueryRef": "Year-month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Invoice reconciliation"
+                    }
+                  },
+                  "Property": "Invoiced kWh"
+                }
+              },
+              "queryRef": "Invoice reconciliation.Invoiced kWh",
+              "nativeQueryRef": "Invoiced kWh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Invoice reconciliation"
+                    }
+                  },
+                  "Property": "Metered kWh"
+                }
+              },
+              "queryRef": "Invoice reconciliation.Metered kWh",
+              "nativeQueryRef": "Metered kWh"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Invoiced vs metered energy (kWh)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

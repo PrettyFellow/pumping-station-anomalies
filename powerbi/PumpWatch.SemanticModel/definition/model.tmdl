@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "Calendar", "Time of day", "Tariff period", "Station", "Pump", "Contract", "Supplier", "Anomaly type", "Station 15min", "Station daily", "Pump daily", "Invoice", "Invoice line", "Invoice reconciliation", "Billing finding", "Anomaly event", "Daily anomaly score", "Detection scorecard"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Calendar
+ref table 'Time of day'
+ref table 'Tariff period'
+ref table Station
+ref table Pump
+ref table Contract
+ref table Supplier
+ref table 'Anomaly type'
+ref table 'Station 15min'
+ref table 'Station daily'
+ref table 'Pump daily'
+ref table Invoice
+ref table 'Invoice line'
+ref table 'Invoice reconciliation'
+ref table 'Billing finding'
+ref table 'Anomaly event'
+ref table 'Daily anomaly score'
+ref table 'Detection scorecard'

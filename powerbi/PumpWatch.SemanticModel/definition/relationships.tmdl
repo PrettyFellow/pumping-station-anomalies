@@ -1,0 +1,131 @@
+relationship dd55b268-30e8-5467-9f94-3ba902e3260e
+	fromColumn: 'Station 15min'.station_key
+	toColumn: Station.StationKey
+
+relationship 41841636-5f29-5243-b6cd-8bb0ed1a2886
+	fromColumn: 'Station 15min'.date_key
+	toColumn: Calendar.DateKey
+
+relationship 594d1513-8f95-550e-9a13-6fb151439135
+	fromColumn: 'Station 15min'.time_key
+	toColumn: 'Time of day'.TimeKey
+
+relationship c47da292-01d0-5dea-9f25-b87bdcff9730
+	fromColumn: 'Station 15min'.tariff_period_key
+	toColumn: 'Tariff period'.TariffPeriodKey
+
+relationship 3500d3b2-82a6-55e5-a1ac-731740834383
+	fromColumn: 'Station 15min'.contract_key
+	toColumn: Contract.ContractKey
+
+relationship cc24c4fe-5aa7-5f1b-a8fe-7d688a4e04d8
+	fromColumn: 'Station daily'.station_key
+	toColumn: Station.StationKey
+
+relationship 1a09b1e1-8be7-5278-9adc-d0bc0c3dbe26
+	fromColumn: 'Station daily'.date_key
+	toColumn: Calendar.DateKey
+
+relationship 55d11ec0-98d5-5dfe-919e-6254b78076d8
+	fromColumn: 'Pump daily'.pump_key
+	toColumn: Pump.PumpKey
+
+relationship 26c3b542-0fc0-5f0c-85a5-a5b7561280c8
+	fromColumn: 'Pump daily'.station_key
+	toColumn: Station.StationKey
+
+relationship 2db2c255-6eec-5c86-a220-6dea09d8f239
+	fromColumn: 'Pump daily'.date_key
+	toColumn: Calendar.DateKey
+
+relationship fd0c85df-74e2-58e3-9cbb-fa367056c3da
+	fromColumn: Invoice.station_key
+	toColumn: Station.StationKey
+
+relationship 4e21a228-8de8-5903-83d7-d7cf9c8448e0
+	fromColumn: Invoice.contract_key
+	toColumn: Contract.ContractKey
+
+relationship 6312318a-12a7-516f-91c7-be5bfa039841
+	fromColumn: Invoice.supplier_key
+	toColumn: Supplier.SupplierKey
+
+relationship 885ff9be-8280-5f18-9856-09d8d7cbe9df
+	fromColumn: Invoice.date_key
+	toColumn: Calendar.DateKey
+
+relationship b4fad38b-e6df-5e6a-afd8-d6d5a9dfae97
+	fromColumn: 'Invoice line'.station_key
+	toColumn: Station.StationKey
+
+relationship 1c6e3abd-4c2e-5fe3-9afc-182399c28c33
+	fromColumn: 'Invoice line'.contract_key
+	toColumn: Contract.ContractKey
+
+relationship c674fcf3-a0b2-5bb1-93ca-c2c783081612
+	fromColumn: 'Invoice line'.supplier_key
+	toColumn: Supplier.SupplierKey
+
+relationship 6a22e293-ca5d-5129-83f8-758f0c2d5aee
+	fromColumn: 'Invoice line'.date_key
+	toColumn: Calendar.DateKey
+
+relationship 37631711-4889-521d-b730-eb105c081ad3
+	fromColumn: 'Invoice line'.tariff_period_key
+	toColumn: 'Tariff period'.TariffPeriodKey
+
+relationship 0b2ab20f-b557-575c-9789-cfd2a09c849d
+	fromColumn: 'Invoice reconciliation'.station_key
+	toColumn: Station.StationKey
+
+relationship 5f88b2e4-3a99-5a6b-a268-0758c91f7f3a
+	fromColumn: 'Invoice reconciliation'.supplier_key
+	toColumn: Supplier.SupplierKey
+
+relationship e2af15fc-5d3a-5a39-9a12-96c12287f42f
+	fromColumn: 'Invoice reconciliation'.date_key
+	toColumn: Calendar.DateKey
+
+relationship c85685e3-176d-542e-9fc1-51f842d156ed
+	fromColumn: 'Invoice reconciliation'.tariff_period_key
+	toColumn: 'Tariff period'.TariffPeriodKey
+
+relationship c9bba0b4-411c-569c-84e9-476cd93bcf65
+	fromColumn: 'Billing finding'.station_key
+	toColumn: Station.StationKey
+
+relationship 30a18637-f088-56b1-99d1-b0ec8b25d27c
+	fromColumn: 'Billing finding'.date_key
+	toColumn: Calendar.DateKey
+
+relationship a46d53e6-3df2-5f6d-b3d3-1c4367c997f8
+	fromColumn: 'Billing finding'.anomaly_type_key
+	toColumn: 'Anomaly type'.AnomalyTypeKey
+
+relationship e097983d-a9d7-5b9a-9978-fb115768a542
+	fromColumn: 'Anomaly event'.station_key
+	toColumn: Station.StationKey
+
+relationship 18f113cb-ead9-5f50-bb3e-eb4de15311fd
+	fromColumn: 'Anomaly event'.pump_key
+	toColumn: Pump.PumpKey
+
+relationship 5d655eb5-2298-50e3-a42b-f396b4bb49a8
+	fromColumn: 'Anomaly event'.anomaly_type_key
+	toColumn: 'Anomaly type'.AnomalyTypeKey
+
+relationship 5f27b200-8e54-5d32-aba3-354fdebf0844
+	fromColumn: 'Anomaly event'.date_key
+	toColumn: Calendar.DateKey
+
+relationship 4c9977c5-12a3-5b81-92e7-412bf7cd75ce
+	fromColumn: 'Daily anomaly score'.station_key
+	toColumn: Station.StationKey
+
+relationship 822cc80e-84a2-5a35-81cd-835f13ab6331
+	fromColumn: 'Daily anomaly score'.date_key
+	toColumn: Calendar.DateKey
+
+relationship f834c447-bf53-52b5-819f-36f02e420b72
+	fromColumn: 'Detection scorecard'.anomaly_type_key
+	toColumn: 'Anomaly type'.AnomalyTypeKey

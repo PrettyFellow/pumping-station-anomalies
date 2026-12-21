@@ -1,0 +1,43 @@
+/// Catalogue of billing and operational anomalies.
+table 'Anomaly type'
+	lineageTag: 9ce31294-d46c-5a1f-8cad-e41a441448a5
+
+	column AnomalyTypeKey
+		dataType: string
+		isHidden
+		lineageTag: 55a16a2e-62d3-5cda-9112-0f30ae1a81f4
+		summarizeBy: none
+		sourceColumn: AnomalyTypeKey
+
+	column 'Anomaly type'
+		dataType: string
+		lineageTag: 85df5fc4-32d6-52fe-a81e-abb9160c0963
+		summarizeBy: none
+		sourceColumn: Anomaly type
+
+	column Domain
+		dataType: string
+		lineageTag: a4d3708c-6137-58b6-a0a4-858393a416a6
+		summarizeBy: none
+		sourceColumn: Domain
+
+	column 'Detection method'
+		dataType: string
+		lineageTag: eeb0e9da-297d-5a44-b001-171c3bd20167
+		summarizeBy: none
+		sourceColumn: Detection method
+
+	column 'Recommended action'
+		dataType: string
+		lineageTag: abe209e4-f969-5a79-9073-c7ac27eccee6
+		summarizeBy: none
+		sourceColumn: Recommended action
+
+	partition 'Anomaly type' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_anomaly_type.parquet"))
+				in
+				    Source
+

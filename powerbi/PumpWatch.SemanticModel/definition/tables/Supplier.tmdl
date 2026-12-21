@@ -1,0 +1,25 @@
+/// Electricity suppliers (fictional).
+table Supplier
+	lineageTag: 34a8f1af-8d82-58fe-8865-9d6c696f50f9
+
+	column SupplierKey
+		dataType: string
+		isHidden
+		lineageTag: a6e85efe-d460-5373-9a8d-476bc268fc8a
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+	column Supplier
+		dataType: string
+		lineageTag: af3c80d6-1065-5096-acfa-eab4ad142fd2
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	partition Supplier = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_supplier.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,45 @@
+/// The 96 quarter hours of a day.
+table 'Time of day'
+	lineageTag: d049e279-1910-5844-85ec-c04c0c634bfc
+
+	column TimeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c92f7c9-dc1d-5299-b11b-54ae9391254f
+		summarizeBy: none
+		sourceColumn: TimeKey
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 162110cf-f5d6-5191-9230-8e2d89149219
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column Time
+		dataType: string
+		lineageTag: aff3d04a-9157-5fb4-b6d1-106b2380f4fb
+		summarizeBy: none
+		sourceColumn: Time
+
+	column 'Day part'
+		dataType: string
+		lineageTag: 388dce50-82db-5c7d-900c-84c99bd0fb7c
+		summarizeBy: none
+		sourceColumn: Day part
+
+	column 'Night window'
+		dataType: boolean
+		lineageTag: 57ca1dd6-d9e9-565c-9061-78d37cc2d50a
+		summarizeBy: none
+		sourceColumn: Night window
+
+	partition 'Time of day' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_time_of_day.parquet"))
+				in
+				    Source
+

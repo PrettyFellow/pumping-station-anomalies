@@ -1,0 +1,144 @@
+/// Grain: detected event (billing or operational).
+table 'Anomaly event'
+	lineageTag: fec09f59-ead3-5ae1-a60b-c8cc03de2abc
+
+	measure Events = COUNTROWS('Anomaly event')
+		formatString: #,0
+		lineageTag: 34eb6df9-85be-59f3-ad56-15403a0174b1
+
+	measure 'Operational events' = CALCULATE([Events], 'Anomaly event'[Detection source] = "Operational rules (Python)")
+		formatString: #,0
+		lineageTag: 55256966-5d52-5867-bef8-dea5b3bdd5f9
+
+	measure 'True events' = SUM('Anomaly event'[is_true_positive])
+		formatString: #,0
+		lineageTag: 004388fd-3c2c-5e3f-9eda-9b031cd93193
+
+	measure 'Event precision' = DIVIDE([True events], [Events])
+		formatString: 0%
+		lineageTag: a6c72bb8-ede9-579e-9b14-1f5c998ae81d
+
+	measure 'Detection delay days' = AVERAGE('Anomaly event'[detection_delay_days])
+		formatString: #,0.0
+		lineageTag: fb8b1189-184f-5cae-91f3-8a831b98d871
+
+	column anomaly_event_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ecc41e2-53b3-55ce-a690-937e6d24ba94
+		summarizeBy: none
+		sourceColumn: anomaly_event_key
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca9306ec-60ce-5a4f-8da9-a98c7cb8ca3c
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column pump_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ffdd2e4-a8e6-596c-b2f5-9c49a08f2798
+		summarizeBy: none
+		sourceColumn: pump_key
+
+	column anomaly_type_key
+		dataType: string
+		isHidden
+		lineageTag: d1e161b5-8797-51c0-8337-94131d4dee2d
+		summarizeBy: none
+		sourceColumn: anomaly_type_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8f34093e-5f16-5776-87b3-d2944fb60928
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Start date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 068f4f8c-25a8-5d44-9a96-70308fb72ac3
+		summarizeBy: none
+		sourceColumn: Start date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 18a1a537-df24-5174-8022-fe7903256dda
+		summarizeBy: none
+		sourceColumn: End date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column duration_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2d9c2fcf-a41a-5df0-85de-09852af160d6
+		summarizeBy: none
+		sourceColumn: duration_days
+
+	column 'Detection source'
+		dataType: string
+		lineageTag: e0b83b68-fb8b-5700-b8e1-df1aa1b197ad
+		summarizeBy: none
+		sourceColumn: Detection source
+
+	column Detector
+		dataType: string
+		lineageTag: a054078a-a7a9-5f36-ab64-199a187ad0b8
+		summarizeBy: none
+		sourceColumn: Detector
+
+	column Invoice
+		dataType: string
+		lineageTag: 885d78cb-9c43-540b-9d37-b814b03e056c
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column Evidence
+		dataType: string
+		lineageTag: 7715aa2b-1748-53ae-b5dd-ce188f9fb487
+		summarizeBy: none
+		sourceColumn: Evidence
+
+	column amount_at_stake_eur
+		dataType: double
+		isHidden
+		lineageTag: cc82a518-54d4-5837-8269-659d7eb1c81a
+		summarizeBy: none
+		sourceColumn: amount_at_stake_eur
+
+	column is_true_positive
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 317c5f53-aa9c-5740-99ee-1b55c57df627
+		summarizeBy: none
+		sourceColumn: is_true_positive
+
+	column detection_delay_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 465ec185-5143-585a-9693-e02d1161863f
+		summarizeBy: none
+		sourceColumn: detection_delay_days
+
+	partition 'Anomaly event' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_anomaly_event.parquet"))
+				in
+				    Source
+

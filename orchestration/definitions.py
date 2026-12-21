@@ -6,6 +6,7 @@ public_sources ─┐
 synthetic_ops ──┴> bronze -> silver -> dbt core (star schema, billing audit)
                                      -> operational_detections (Python)
                                      -> dbt anomaly (events, scorecard) -> anomaly_report
+                                                                        -> powerbi_extract
 """
 import os
 
@@ -105,11 +106,20 @@ def anomaly_report() -> MaterializeResult:
     return MaterializeResult(metadata={"path": build_report(CFG)})
 
 
+@asset(group_name="analysis",
+       deps=[get_asset_key_for_model([dbt_anomaly], "mart_detection_scorecard")],
+       description="Parquet files in powerbi/data read by the Power BI report.")
+def powerbi_extract() -> MaterializeResult:
+    from pumpwatch.bi_export import export_bi
+    counts = export_bi(CFG)
+    return MaterializeResult(metadata={"tables": len(counts), "rows": sum(counts.values())})
+
+
 everything = define_asset_job("full_pipeline", selection="*")
 
 defs = Definitions(
     assets=[public_sources, synthetic_operations, bronze, silver, dbt_core,
-            operational_detections, dbt_anomaly, anomaly_report],
+            operational_detections, dbt_anomaly, anomaly_report, powerbi_extract],
     jobs=[everything],
     # invoices arrive monthly: run on the 10th, after suppliers have issued them
     schedules=[ScheduleDefinition(job=everything, cron_schedule="0 6 10 * *",

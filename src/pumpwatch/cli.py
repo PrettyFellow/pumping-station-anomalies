@@ -10,7 +10,7 @@ import sys
 from pumpwatch.config import REPO_ROOT, load_config
 
 STEPS = ["ingest", "generate", "bronze", "silver", "dbt-core", "detect", "dbt-anomaly",
-         "report", "all", "clean"]
+         "report", "export-bi", "all", "clean"]
 
 
 def run_dbt(cfg, selector: str) -> None:
@@ -54,6 +54,9 @@ def main(argv: list[str] | None = None) -> None:
     elif args.step == "report":
         from pumpwatch.report import build_report
         print(build_report(cfg))
+    elif args.step == "export-bi":
+        from pumpwatch.bi_export import export_bi
+        print(export_bi(cfg))
     elif args.step == "all":
         from pumpwatch.detect.run import run_detection
         from pumpwatch.report import build_report
@@ -67,6 +70,8 @@ def main(argv: list[str] | None = None) -> None:
         run_detection(cfg)
         run_dbt(cfg, "tag:anomaly")
         build_report(cfg)
+        from pumpwatch.bi_export import export_bi
+        export_bi(cfg)
     elif args.step == "clean":
         for p in (cfg.paths.bronze, cfg.paths.silver, cfg.paths.quarantine):
             shutil.rmtree(p, ignore_errors=True)

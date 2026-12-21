@@ -1,0 +1,89 @@
+/// The six pumping stations (fictional utility).
+table Station
+	lineageTag: 5444e450-a33e-5653-a55e-9d75af8ddd44
+
+	column StationKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fda8924-3039-5f72-9093-88ef18b94f1e
+		summarizeBy: none
+		sourceColumn: StationKey
+
+	column Station
+		dataType: string
+		lineageTag: 1e472055-5d24-5ab4-bfcc-e9b220dea2a3
+		summarizeBy: none
+		sourceColumn: Station
+
+	column 'Station name'
+		dataType: string
+		lineageTag: 7a7d98e7-7a9e-5d7d-b016-1b09e0f38318
+		summarizeBy: none
+		sourceColumn: Station name
+
+	column Municipality
+		dataType: string
+		lineageTag: a3db3a6e-ea73-5445-9626-573de6738f8e
+		summarizeBy: none
+		sourceColumn: Municipality
+
+	column Latitude
+		dataType: double
+		lineageTag: 17c7d77d-019a-5199-8308-095a7f0eb2ae
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		lineageTag: e8dddff5-78fd-51ea-819f-05a1e5f81e19
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column 'Datalogger vendor'
+		dataType: string
+		lineageTag: 7f3ef042-bfa4-5d0e-a464-7d7dc8129f90
+		summarizeBy: none
+		sourceColumn: Datalogger vendor
+
+	column 'Installed pumps'
+		dataType: int64
+		formatString: 0
+		lineageTag: 27f63873-fdbe-5417-a456-8c31b3e9a971
+		summarizeBy: none
+		sourceColumn: Installed pumps
+
+	column 'Installed motor kW'
+		dataType: double
+		lineageTag: 5f7e15a1-6ed9-5802-bf80-e0c2bb257de6
+		summarizeBy: none
+		sourceColumn: Installed motor kW
+
+	column 'Static head m'
+		dataType: int64
+		formatString: 0
+		lineageTag: df015b56-b09c-5df3-bae8-19fa00076bb1
+		summarizeBy: none
+		sourceColumn: Static head m
+
+	column 'Tank area m2'
+		dataType: int64
+		formatString: 0
+		lineageTag: e94308a1-1664-5061-a5b5-6bcee58b15a7
+		summarizeBy: none
+		sourceColumn: Tank area m2
+
+	column CPE
+		dataType: string
+		lineageTag: f7718781-bf74-5a71-9f78-fb7d97834792
+		summarizeBy: none
+		sourceColumn: CPE
+
+	partition Station = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_station.parquet"))
+				in
+				    Source
+

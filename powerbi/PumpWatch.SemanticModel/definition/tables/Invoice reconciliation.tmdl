@@ -1,0 +1,127 @@
+/// Grain: invoice x tariff period. Invoiced vs metered energy and price.
+table 'Invoice reconciliation'
+	lineageTag: 6a58bd27-43cc-5076-9556-953b6de0d900
+
+	measure 'Invoiced kWh' = SUM('Invoice reconciliation'[invoiced_kwh])
+		formatString: #,0
+		lineageTag: 3b3bb053-a592-5bdc-a9ff-5c8036a7a2de
+
+	measure 'Metered kWh' = SUM('Invoice reconciliation'[metered_kwh])
+		formatString: #,0
+		lineageTag: b88b3463-1948-5ea1-868e-7740ea8967bf
+
+	measure 'kWh difference' = [Invoiced kWh] - [Metered kWh]
+		formatString: #,0
+		lineageTag: 174156d1-c5f8-5074-b7f3-86798c3e6c49
+
+	measure 'kWh difference %' = DIVIDE([kWh difference], [Metered kWh])
+		formatString: 0.0%
+		lineageTag: 45b03a3d-faf0-5203-ab0c-ea8fb3b089dd
+
+	measure 'Invoiced energy EUR' = SUM('Invoice reconciliation'[invoiced_energy_eur])
+		formatString: \€ #,0
+		lineageTag: 5535ea0d-d478-5dc7-bce1-2cfa818bfd7f
+
+	measure 'Expected energy EUR' = SUM('Invoice reconciliation'[expected_energy_eur])
+		formatString: \€ #,0
+		lineageTag: d8395942-6407-528e-9621-54c6978b9f49
+
+	column Invoice
+		dataType: string
+		lineageTag: 164f8ddb-5b9e-598e-b8bf-c213113eb9cd
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6509387a-6452-5eae-bad6-4c43df5fb3dd
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column supplier_key
+		dataType: string
+		isHidden
+		lineageTag: d120687d-7c8c-54cc-9e2d-2045d007dade
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a721dd18-656e-517e-b684-b70b59d74945
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column tariff_period_key
+		dataType: string
+		isHidden
+		lineageTag: acff956b-711e-5995-aa36-29e835bfbd4a
+		summarizeBy: none
+		sourceColumn: tariff_period_key
+
+	column 'Reading type'
+		dataType: string
+		lineageTag: 5911616c-188b-5304-b1a3-0c2cdfac1337
+		summarizeBy: none
+		sourceColumn: Reading type
+
+	column invoiced_kwh
+		dataType: double
+		isHidden
+		lineageTag: 3fad3e75-9c02-5372-9d94-405dc81e49f1
+		summarizeBy: none
+		sourceColumn: invoiced_kwh
+
+	column metered_kwh
+		dataType: double
+		isHidden
+		lineageTag: 636eca80-7153-5914-9002-eb969f8df542
+		summarizeBy: none
+		sourceColumn: metered_kwh
+
+	column kwh_difference
+		dataType: double
+		isHidden
+		lineageTag: 88d83610-5807-541b-bdf7-bf2f87236215
+		summarizeBy: none
+		sourceColumn: kwh_difference
+
+	column invoiced_unit_price
+		dataType: double
+		isHidden
+		lineageTag: 0fe38eb7-5614-5140-99a2-a2f798135ac4
+		summarizeBy: none
+		sourceColumn: invoiced_unit_price
+
+	column expected_unit_price
+		dataType: double
+		isHidden
+		lineageTag: 2ed3aa51-021f-57ed-8d51-2582186511fe
+		summarizeBy: none
+		sourceColumn: expected_unit_price
+
+	column invoiced_energy_eur
+		dataType: double
+		isHidden
+		lineageTag: f9db18d7-944b-5693-a889-11a20498f17e
+		summarizeBy: none
+		sourceColumn: invoiced_energy_eur
+
+	column expected_energy_eur
+		dataType: double
+		isHidden
+		lineageTag: df01acfc-2069-5fe4-96a0-17d2f30dd7fd
+		summarizeBy: none
+		sourceColumn: expected_energy_eur
+
+	partition 'Invoice reconciliation' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_invoice_reconciliation.parquet"))
+				in
+				    Source
+

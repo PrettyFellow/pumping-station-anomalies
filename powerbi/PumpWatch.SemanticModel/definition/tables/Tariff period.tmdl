@@ -1,0 +1,46 @@
+/// ERSE weekly-cycle periods: Ponta, Cheias, Vazio normal, Super vazio.
+table 'Tariff period'
+	lineageTag: 3e41f8a0-6cd0-5a80-a3a8-e7b44111a112
+
+	column TariffPeriodKey
+		dataType: string
+		isHidden
+		lineageTag: 3f1d0f5a-ccd4-5c7c-aae0-3846568b2a11
+		summarizeBy: none
+		sourceColumn: TariffPeriodKey
+
+	column 'Tariff period'
+		dataType: string
+		lineageTag: 85f76a6d-4604-5515-a0f7-2a8c499ee27d
+		summarizeBy: none
+		sourceColumn: Tariff period
+		sortByColumn: 'Price rank'
+
+	column 'Tariff period (EN)'
+		dataType: string
+		lineageTag: d55a3c40-3df8-5947-96a9-72ad4f34f019
+		summarizeBy: none
+		sourceColumn: Tariff period (EN)
+		sortByColumn: 'Price rank'
+
+	column 'Price rank'
+		dataType: int64
+		formatString: 0
+		lineageTag: fa6024b5-49e9-5de0-9f19-58ff44d63ae5
+		summarizeBy: none
+		sourceColumn: Price rank
+
+	column 'Outside vazio'
+		dataType: boolean
+		lineageTag: de7469c4-d8ae-574a-a4c6-facefddfb222
+		summarizeBy: none
+		sourceColumn: Outside vazio
+
+	partition 'Tariff period' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_tariff_period.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,100 @@
+/// Grain: anomaly type. Injected vs found, for evaluation.
+table 'Detection scorecard'
+	lineageTag: b70c2751-f525-58fd-b212-6ce22402b3d4
+
+	measure 'Incidents injected' = SUM('Detection scorecard'[injected])
+		formatString: #,0
+		lineageTag: f6a9c846-91f7-5ea2-848a-42a28036f232
+
+	measure 'Incidents found' = SUM('Detection scorecard'[found])
+		formatString: #,0
+		lineageTag: c7d0caa6-51cf-5de8-ba65-3e0921d75cd7
+
+	measure 'Operational incidents injected' = CALCULATE([Incidents injected], 'Detection scorecard'[Scorecard domain] = "operational")
+		formatString: #,0
+		lineageTag: fd66b973-b41e-5726-af1b-5e8c3f8b081d
+
+	measure 'Operational incidents found' = CALCULATE([Incidents found], 'Detection scorecard'[Scorecard domain] = "operational")
+		formatString: #,0
+		lineageTag: 453b0700-c03f-5de0-9342-f2f423e009cc
+
+	measure Recall = DIVIDE([Incidents found], [Incidents injected])
+		formatString: 0%
+		lineageTag: 754e4808-b044-5b13-8904-5cd55e9bf012
+
+	measure 'Found by IForest' = SUM('Detection scorecard'[iforest_found])
+		formatString: #,0
+		lineageTag: 024197dc-ddf9-5d14-9090-e923fda61eec
+
+	measure 'Avg delay days' = AVERAGE('Detection scorecard'[avg_delay_days])
+		formatString: #,0.0
+		lineageTag: f2525edf-f87d-5240-b9b6-b53abf1141a1
+
+	column anomaly_type_key
+		dataType: string
+		isHidden
+		lineageTag: 717e152f-a545-59b5-9d74-c74453c91f81
+		summarizeBy: none
+		sourceColumn: anomaly_type_key
+
+	column 'Scorecard domain'
+		dataType: string
+		lineageTag: ffcdd472-342f-5cc1-baa2-b07c0c615272
+		summarizeBy: none
+		sourceColumn: Scorecard domain
+
+	column injected
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d05054ed-17b0-5da2-95f8-dcddebbd989c
+		summarizeBy: none
+		sourceColumn: injected
+
+	column found
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c14a77e2-1672-5c57-b4f6-140ed3d4f564
+		summarizeBy: none
+		sourceColumn: found
+
+	column events_raised
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4d0b8b0-e10a-5134-87d7-446a9508ce86
+		summarizeBy: none
+		sourceColumn: events_raised
+
+	column events_true
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79ad5ae6-bdec-52cb-96de-07453d9d3386
+		summarizeBy: none
+		sourceColumn: events_true
+
+	column avg_delay_days
+		dataType: double
+		isHidden
+		lineageTag: 7d27746c-45de-5d05-aad1-b7e1bf8e0eb6
+		summarizeBy: none
+		sourceColumn: avg_delay_days
+
+	column iforest_found
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b61a4da-9391-5a4a-a2d7-89e096e0e002
+		summarizeBy: none
+		sourceColumn: iforest_found
+
+	partition 'Detection scorecard' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_detection_scorecard.parquet"))
+				in
+				    Source
+

@@ -25,7 +25,8 @@ flowchart LR
     SV -->|dbt| STAR[star schema<br/>+ billing audit SQL]
     STAR -->|Python| D[detectors +<br/>Isolation Forest]
     D -->|dbt| E[anomaly events<br/>+ scorecard] --> REP[report]
-    DG{{Dagster}} -.-> L & B & SV & STAR & D & REP
+    E -->|Parquet| PBI[Power BI report]
+    DG{{Dagster}} -.-> L & B & SV & STAR & D & REP & PBI
 ```
 
 ## Results (2025, 6 stations)
@@ -60,6 +61,7 @@ Full report with charts: **[reports/anomaly_report.md](reports/anomaly_report.md
 | **SQL**: window functions (`lead`, `lag`, `last_value ignore nulls`), mass balance, as-of joins, a full independent re-billing, 9 audit rules, cross-database macros (`adapter.dispatch`) | `dbt/models/` |
 | **Data quality**: 97 dbt tests incl. custom generic tests (SCD2 overlap, ranges, composite keys) and reconciliation tests (no kWh lost between layers, every day fully tariff-classified) | `dbt/tests/`, `_core.yml` |
 | **Analysis / anomaly detection**: physics-informed indicators, robust baselines that never learn from flagged days, Isolation Forest second opinion, **evaluation with precision, recall and delay** | `src/pumpwatch/detect/`, `anomaly.mart_detection_scorecard` |
+| **BI**: Power BI project (PBIP) on the same star schema: TMDL semantic model with 18 tables, 33 relationships and 48 DAX measures, 4 report pages (overview, billing audit, operations, tariffs). Plain text, reviewable in git | `powerbi/` |
 | **Orchestration**: Dagster assets with dbt lineage, Spark → dbt → Python → dbt in one graph, a monthly schedule | `orchestration/definitions.py` |
 | **Databricks**: Unity Catalog volume + Delta tables via one switch, Asset Bundle job on serverless, dbt target | `databricks/`, `databricks.yml` |
 | **Engineering**: Docker, unit tests (incl. Spark), ruff, CI running the whole pipeline | `Dockerfile`, `tests/`, `.github/` |
@@ -72,7 +74,11 @@ docker compose run --rm app make all                  # download, simulate, run 
 docker compose up dagster dbt-docs                    # localhost:3000 (Dagster), :8080 (dbt docs)
 ```
 
-Steps one by one: `pumpwatch ingest | generate | bronze | silver | dbt-core | detect | dbt-anomaly | report`.
+Steps one by one: `pumpwatch ingest | generate | bronze | silver | dbt-core | detect | dbt-anomaly | report | export-bi`.
+
+**Power BI:** open `powerbi/PumpWatch.pbip` in Power BI Desktop (free, Windows) and click
+*Refresh*. The extract is committed, so this works without running the pipeline. Setup and
+model details: [powerbi/README.md](powerbi/README.md).
 Another period: `pumpwatch all --start 2025-01-01 --end 2025-06-30` (after `ingest` and `generate`
 with the same dates). The container is capped at 3 GB of memory (`PUMPWATCH_MEM_LIMIT`).
 
@@ -96,8 +102,12 @@ real invoices are confidential. Details in [docs/DATA.md](docs/DATA.md).
 * **Added scikit-learn** for the Isolation Forest, and kept the main detectors **rule-based**: an
   operations engineer has to trust and act on an alert, and "specific energy of pump B2 is 17%
   above its own baseline while its head falls" is actionable; an anomaly score alone is not.
-* **No Streamlit dashboard this time:** a markdown report with static figures is versioned with
-  the code, renders on GitHub, and keeps the stack and the memory footprint small.
+* **Two analysis outputs for two audiences:** a markdown report with static figures (versioned,
+  renders on GitHub) explains the method; a Power BI report on the same star schema is what an
+  energy or operations manager would actually filter and drill into.
+* **Power BI as a project (PBIP), fed by Parquet:** the model and report are text files in git,
+  not a binary .pbix. Power BI has no DuckDB connector, so the gold tables are exported to
+  Parquet, which it reads natively (on Databricks it would connect to the SQL warehouse instead).
 * **Detectors scored against ground truth,** because "it found some anomalies" proves nothing.
 * **Each indicator removes a known confounder:** pump energy per m³ is measured only when the
   pump runs alone (the 1-vs-2-pumps mix would hide wear); night consumption is divided by the
@@ -125,6 +135,8 @@ src/pumpwatch/synthetic/     stations, simulator, billing, file writers (+ groun
 src/pumpwatch/transforms/    bronze and silver (PySpark)
 src/pumpwatch/detect/        operational detectors, Isolation Forest
 src/pumpwatch/report.py      markdown report + figures
+src/pumpwatch/bi_export.py   star schema -> Parquet for Power BI
+powerbi/                     Power BI project: semantic model (TMDL), report (PBIR), data
 dbt/                         staging, intermediate, star schema, billing audit, anomaly marts
 orchestration/               Dagster
 databricks/                  bundle job + notebooks

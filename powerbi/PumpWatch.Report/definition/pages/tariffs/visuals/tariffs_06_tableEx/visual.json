@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tariffs_06_tableEx",
+  "position": {
+    "x": 408,
+    "y": 388,
+    "z": 6000,
+    "height": 316,
+    "width": 856,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station"
+                    }
+                  },
+                  "Property": "Station"
+                }
+              },
+              "queryRef": "Station.Station",
+              "nativeQueryRef": "Station"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station 15min"
+                    }
+                  },
+                  "Property": "Grid MWh"
+                }
+              },
+              "queryRef": "Station 15min.Grid MWh",
+              "nativeQueryRef": "Grid MWh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station 15min"
+                    }
+                  },
+                  "Property": "Ponta share"
+                }
+              },
+              "queryRef": "Station 15min.Ponta share",
+              "nativeQueryRef": "Ponta share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station 15min"
+                    }
+                  },
+                  "Property": "Vazio share"
+                }
+              },
+              "queryRef": "Station 15min.Vazio share",
+              "nativeQueryRef": "Vazio share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station 15min"
+                    }
+                  },
+                  "Property": "Energy price EUR/MWh"
+                }
+              },
+              "queryRef": "Station 15min.Energy price EUR/MWh",
+              "nativeQueryRef": "Energy price EUR/MWh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station daily"
+                    }
+                  },
+                  "Property": "Avoidable ponta share"
+                }
+              },
+              "queryRef": "Station daily.Avoidable ponta share",
+              "nativeQueryRef": "Avoidable ponta share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station 15min"
+                    }
+                  },
+                  "Property": "tan phi"
+                }
+              },
+              "queryRef": "Station 15min.tan phi",
+              "nativeQueryRef": "tan phi"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Station 15min"
+                  }
+                },
+                "Property": "Ponta share"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tariff exposure by station'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

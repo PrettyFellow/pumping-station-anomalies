@@ -1,0 +1,162 @@
+/// Grain: station x day. Daily indicators.
+table 'Station daily'
+	lineageTag: c32d8ec6-9dd7-57d0-b5b6-172a10e5817c
+
+	measure 'Avoidable ponta share' = AVERAGE('Station daily'[avoidable_ponta_share])
+		formatString: 0.0%
+		lineageTag: c70f959a-1c1d-5fa5-bd41-410a931c2d8e
+
+	measure 'Avg temperature C' = AVERAGE('Station daily'[avg_temperature_c])
+		formatString: #,0.0
+		lineageTag: 7c9f6680-9c35-5235-86fb-04c7ea80512b
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 36f6377c-4d0a-555a-b282-1c62e1680b2c
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79e817d1-a377-51a9-83a2-9110d3842f88
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column volume_pumped_m3
+		dataType: double
+		isHidden
+		lineageTag: bfeb23fe-df1e-58aa-a0c9-06a5b667d7fe
+		summarizeBy: none
+		sourceColumn: volume_pumped_m3
+
+	column demand_m3
+		dataType: double
+		isHidden
+		lineageTag: 8e8363aa-4a1b-52a3-89c4-4b1f92512a25
+		summarizeBy: none
+		sourceColumn: demand_m3
+
+	column logger_kwh
+		dataType: double
+		isHidden
+		lineageTag: ea62f108-f845-5b99-8d26-7458b6ef8c88
+		summarizeBy: none
+		sourceColumn: logger_kwh
+
+	column grid_kwh
+		dataType: double
+		isHidden
+		lineageTag: 06d8e0d7-c4be-5465-81b0-ec1161331aa4
+		summarizeBy: none
+		sourceColumn: grid_kwh
+
+	column grid_kvarh
+		dataType: double
+		isHidden
+		lineageTag: ee542a98-7b79-5c1e-ac44-0b50b5e4bd3d
+		summarizeBy: none
+		sourceColumn: grid_kvarh
+
+	column specific_energy_kwh_m3
+		dataType: double
+		isHidden
+		lineageTag: 8cd315aa-aa9c-5e10-9154-c9bb5ecf3b3f
+		summarizeBy: none
+		sourceColumn: specific_energy_kwh_m3
+
+	column grid_tan_phi
+		dataType: double
+		isHidden
+		lineageTag: 66347543-78f1-5ea3-aeb5-8959f6a8733e
+		summarizeBy: none
+		sourceColumn: grid_tan_phi
+
+	column logger_to_grid_ratio
+		dataType: double
+		isHidden
+		lineageTag: 1f8d0de7-9bbb-5467-b265-7420fe8e56be
+		summarizeBy: none
+		sourceColumn: logger_to_grid_ratio
+
+	column ponta_share
+		dataType: double
+		isHidden
+		lineageTag: a936a7fa-3f15-5e75-81ef-c091bb37622b
+		summarizeBy: none
+		sourceColumn: ponta_share
+
+	column avoidable_ponta_share
+		dataType: double
+		isHidden
+		lineageTag: 7c6f1f88-140a-5242-b431-f3a698ffcf25
+		summarizeBy: none
+		sourceColumn: avoidable_ponta_share
+
+	column avg_night_demand_m3h
+		dataType: double
+		isHidden
+		lineageTag: 64cb6d96-e062-5602-9b2e-39b36ca9334c
+		summarizeBy: none
+		sourceColumn: avg_night_demand_m3h
+
+	column pump_run_hours
+		dataType: double
+		isHidden
+		lineageTag: e126cb83-e0ae-5640-8f52-3c2bbee9886a
+		summarizeBy: none
+		sourceColumn: pump_run_hours
+
+	column avg_pressure_bar
+		dataType: double
+		isHidden
+		lineageTag: 95c0fe0d-1c9d-5bf4-9bf0-b4952fe8c254
+		summarizeBy: none
+		sourceColumn: avg_pressure_bar
+
+	column min_level_m
+		dataType: double
+		isHidden
+		lineageTag: 493037a9-704d-5001-a0e3-e4d48342d5e9
+		summarizeBy: none
+		sourceColumn: min_level_m
+
+	column energy_cost_eur
+		dataType: double
+		isHidden
+		lineageTag: 6ed2f163-5ff2-531a-9a35-c1b5b2365433
+		summarizeBy: none
+		sourceColumn: energy_cost_eur
+
+	column avg_omie_price_eur_mwh
+		dataType: double
+		isHidden
+		lineageTag: a56ad8d3-cd29-5bd5-b121-8b838b5bc8c1
+		summarizeBy: none
+		sourceColumn: avg_omie_price_eur_mwh
+
+	column avg_temperature_c
+		dataType: double
+		isHidden
+		lineageTag: 94cec937-40a0-5ef3-bd8b-6168cd6c590a
+		summarizeBy: none
+		sourceColumn: avg_temperature_c
+
+	column logger_completeness
+		dataType: double
+		isHidden
+		lineageTag: c0eed303-2954-54a3-83dc-eafdbe105666
+		summarizeBy: none
+		sourceColumn: logger_completeness
+
+	partition 'Station daily' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_station_daily.parquet"))
+				in
+				    Source
+

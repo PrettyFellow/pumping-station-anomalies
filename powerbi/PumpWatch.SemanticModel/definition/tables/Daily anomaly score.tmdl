@@ -1,0 +1,88 @@
+/// Grain: station x day. Robust z-scores and the Isolation Forest score.
+table 'Daily anomaly score'
+	lineageTag: cc526842-37e2-5d35-b56d-9bbbd6fbf845
+
+	measure 'IForest flagged days' = SUM('Daily anomaly score'[iforest_flag])
+		formatString: #,0
+		lineageTag: 688b8f37-d1a5-5955-a863-9f62edb7c97e
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c2e1c05-8435-56f0-a8cd-4bd0b13e359b
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6d0273bc-614c-52a8-81ea-abca6bab914a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column leak_z
+		dataType: double
+		isHidden
+		lineageTag: e57cff13-cfab-575f-adc3-6927ae9ff6d9
+		summarizeBy: none
+		sourceColumn: leak_z
+
+	column ponta_z
+		dataType: double
+		isHidden
+		lineageTag: 2431faa9-220f-5524-9780-6bd01cee09c8
+		summarizeBy: none
+		sourceColumn: ponta_z
+
+	column tanphi_z
+		dataType: double
+		isHidden
+		lineageTag: f45bda72-7174-510d-96a9-1e9631f6b5b7
+		summarizeBy: none
+		sourceColumn: tanphi_z
+
+	column logger_grid_z
+		dataType: double
+		isHidden
+		lineageTag: d7a42ca3-2788-5832-80f4-583e62a8d241
+		summarizeBy: none
+		sourceColumn: logger_grid_z
+
+	column max_pump_se_z
+		dataType: double
+		isHidden
+		lineageTag: 1562bf06-3dad-5f76-a7ab-03ac5d7ef88d
+		summarizeBy: none
+		sourceColumn: max_pump_se_z
+
+	column iforest_score
+		dataType: double
+		isHidden
+		lineageTag: 32f48b07-d0ba-5048-9f41-ba804a10496e
+		summarizeBy: none
+		sourceColumn: iforest_score
+
+	column iforest_flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f90b9f3f-3720-52b0-a024-2f8e66f35ca0
+		summarizeBy: none
+		sourceColumn: iforest_flag
+
+	column 'IForest top feature'
+		dataType: string
+		lineageTag: 689e3434-3b33-570e-9183-7c43223ad22d
+		summarizeBy: none
+		sourceColumn: IForest top feature
+
+	partition 'Daily anomaly score' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_daily_anomaly_score.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tariffs_05_donutChart",
+  "position": {
+    "x": 16,
+    "y": 388,
+    "z": 5000,
+    "height": 316,
+    "width": 380,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tariff period"
+                    }
+                  },
+                  "Property": "Tariff period"
+                }
+              },
+              "queryRef": "Tariff period.Tariff period",
+              "nativeQueryRef": "Tariff period",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station 15min"
+                    }
+                  },
+                  "Property": "Grid kWh"
+                }
+              },
+              "queryRef": "Station 15min.Grid kWh",
+              "nativeQueryRef": "Grid kWh"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy by tariff period'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,230 @@
+/// Grain: station x quarter hour. Utility meter, datalogger and OMIE price.
+table 'Station 15min'
+	lineageTag: 1b860277-f5b3-5de7-a31a-8a5314d2d7d4
+
+	measure 'Grid kWh' = SUM('Station 15min'[grid_kwh])
+		formatString: #,0
+		displayFolder: Energy
+		lineageTag: 06a51af4-3f32-5953-8efb-1fd71e37cbbe
+
+	measure 'Grid MWh' = DIVIDE([Grid kWh], 1000)
+		formatString: #,0.0
+		displayFolder: Energy
+		lineageTag: f72062b4-1770-5068-9cd4-fee8ba2dea92
+
+	measure 'Datalogger kWh' = SUM('Station 15min'[logger_kwh])
+		formatString: #,0
+		displayFolder: Energy
+		lineageTag: 88c4defa-c5da-58ec-9f22-abf5dcd1f239
+
+	measure 'Datalogger vs meter' = DIVIDE([Datalogger kWh], [Grid kWh])
+		formatString: 0.0%
+		displayFolder: Energy
+		lineageTag: def14ddc-65b3-50a4-b8e1-090584aa5a75
+
+	measure 'Average load kW' = AVERAGE('Station 15min'[grid_kwh]) * 4
+		formatString: #,0.0
+		displayFolder: Energy
+		lineageTag: 1b02da9a-0a7b-5b72-9bf8-fce3efd0f758
+
+	measure 'Reactive kvarh' = SUM('Station 15min'[grid_kvarh])
+		formatString: #,0
+		displayFolder: Energy
+		lineageTag: de829e1e-9305-5af5-bc7c-bb248aae9cd9
+
+	measure 'tan phi' = DIVIDE([Reactive kvarh], [Grid kWh])
+		formatString: 0.00
+		displayFolder: Energy
+		lineageTag: c4f78a26-2322-591f-bd2c-3a8fa9c9ce90
+
+	measure 'Volume pumped m3' = SUM('Station 15min'[volume_pumped_m3])
+		formatString: #,0
+		displayFolder: Water
+		lineageTag: ce00bd9f-7f87-5aa5-918c-09d404953afd
+
+	measure 'Specific energy kWh/m3' = DIVIDE([Grid kWh], [Volume pumped m3])
+		formatString: 0.000
+		displayFolder: Water
+		lineageTag: ee2eac65-6d01-560f-ad5e-240af4468e4d
+
+	measure 'Energy cost EUR' = SUM('Station 15min'[energy_cost_eur])
+		formatString: \€ #,0
+		displayFolder: Cost
+		lineageTag: 1c69b5c5-a174-5b79-a3a5-fc13666c3a01
+
+	measure 'Energy cost EUR/m3' = DIVIDE([Energy cost EUR], [Volume pumped m3])
+		formatString: \€ #,0.0000
+		displayFolder: Cost
+		lineageTag: e16807ff-8fd9-561d-ad3d-99d100b44b5e
+
+	measure 'Energy price EUR/MWh' = DIVIDE([Energy cost EUR], [Grid kWh]) * 1000
+		formatString: \€ #,0.00
+		displayFolder: Cost
+		lineageTag: 670b083f-9664-5ec1-a2ad-bee0c400aab4
+
+	measure 'OMIE price EUR/MWh' = AVERAGE('Station 15min'[omie_price_eur_mwh])
+		formatString: \€ #,0.00
+		displayFolder: Cost
+		lineageTag: ad0a5215-e2d0-5ad9-b05e-f8a609dfb23f
+
+	measure 'Ponta kWh' = CALCULATE([Grid kWh], 'Tariff period'[TariffPeriodKey] = "P")
+		formatString: #,0
+		displayFolder: Tariff
+		lineageTag: 00e6c27b-5f1e-5618-b53a-8fff3aef0197
+
+	measure 'Ponta share' = DIVIDE([Ponta kWh], [Grid kWh])
+		formatString: 0.0%
+		displayFolder: Tariff
+		lineageTag: 28c530c8-6f9c-5743-8390-6b80ab6caadd
+
+	measure 'Vazio share' = DIVIDE(CALCULATE([Grid kWh], 'Tariff period'[TariffPeriodKey] IN {"VN", "SV"}), [Grid kWh])
+		formatString: 0.0%
+		displayFolder: Tariff
+		lineageTag: 223f0e13-1bb4-5885-b713-1e39c5d12fe9
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16a163a8-5eb4-53ec-9e6f-634945085c6a
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42d00e0c-62e3-5994-8423-707cd69ecc35
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eaa9e077-6a37-5d0b-8cc0-6c6f7da72f91
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column tariff_period_key
+		dataType: string
+		isHidden
+		lineageTag: 96369283-dc5b-5f3d-aa64-5f20e5971737
+		summarizeBy: none
+		sourceColumn: tariff_period_key
+
+	column contract_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c8a0203-e7e6-5223-aa1e-84b0b639b231
+		summarizeBy: none
+		sourceColumn: contract_key
+
+	column interval_start_local
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 96ae7bdc-adcc-524a-a6f6-344c505ea652
+		summarizeBy: none
+		sourceColumn: interval_start_local
+
+	column volume_pumped_m3
+		dataType: double
+		isHidden
+		lineageTag: 6e41d1c9-6a07-500d-9e16-1a47d33b89ed
+		summarizeBy: none
+		sourceColumn: volume_pumped_m3
+
+	column demand_m3
+		dataType: double
+		isHidden
+		lineageTag: 733c8117-4d03-5d87-905f-50e8181c3d1e
+		summarizeBy: none
+		sourceColumn: demand_m3
+
+	column logger_kwh
+		dataType: double
+		isHidden
+		lineageTag: 27e7016a-fdcd-5784-885a-fca06ce0832d
+		summarizeBy: none
+		sourceColumn: logger_kwh
+
+	column grid_kwh
+		dataType: double
+		isHidden
+		lineageTag: ea62498e-bc96-5205-8799-c0931591c6ee
+		summarizeBy: none
+		sourceColumn: grid_kwh
+
+	column grid_kvarh
+		dataType: double
+		isHidden
+		lineageTag: f3821d41-d7c3-5923-8a65-bd1f57de9e58
+		summarizeBy: none
+		sourceColumn: grid_kvarh
+
+	column meter_is_estimated
+		dataType: boolean
+		isHidden
+		lineageTag: e9227f7a-2239-5ba2-a59d-88e241f31053
+		summarizeBy: none
+		sourceColumn: meter_is_estimated
+
+	column avg_level_m
+		dataType: double
+		isHidden
+		lineageTag: 27086c4b-43e2-5603-a40e-48e6a4dc3b3e
+		summarizeBy: none
+		sourceColumn: avg_level_m
+
+	column avg_pressure_bar
+		dataType: double
+		isHidden
+		lineageTag: 23305985-94b2-50b4-93ed-67b3c6bd3dfd
+		summarizeBy: none
+		sourceColumn: avg_pressure_bar
+
+	column pump_run_minutes
+		dataType: double
+		isHidden
+		lineageTag: 3d8fbeba-3e66-5b65-8201-06200754a0fa
+		summarizeBy: none
+		sourceColumn: pump_run_minutes
+
+	column omie_price_eur_mwh
+		dataType: double
+		isHidden
+		lineageTag: 6e2a1059-7086-58a2-8e1c-a097b1bc46c6
+		summarizeBy: none
+		sourceColumn: omie_price_eur_mwh
+
+	column energy_price_eur_kwh
+		dataType: double
+		isHidden
+		lineageTag: e2df042f-a61d-5dd7-ac45-791be4de5e93
+		summarizeBy: none
+		sourceColumn: energy_price_eur_kwh
+
+	column energy_cost_eur
+		dataType: double
+		isHidden
+		lineageTag: 3df79479-c082-565e-9945-c514db93994d
+		summarizeBy: none
+		sourceColumn: energy_cost_eur
+
+	column temperature_c
+		dataType: double
+		isHidden
+		lineageTag: 88be5b77-3645-5bdb-8bf4-a7fe0d14f464
+		summarizeBy: none
+		sourceColumn: temperature_c
+
+	partition 'Station 15min' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_station_15min.parquet"))
+				in
+				    Source
+

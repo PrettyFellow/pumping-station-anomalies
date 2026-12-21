@@ -1,0 +1,106 @@
+/// Grain: invoice. Header totals.
+table Invoice
+	lineageTag: 7affc4af-9fbd-50d5-89d9-68decba42b8a
+
+	measure Invoices = DISTINCTCOUNT('Invoice'[Invoice])
+		formatString: #,0
+		lineageTag: ca5b6faa-deb7-59f6-9f2d-2acca4eefa83
+
+	measure 'Invoiced EUR' = SUM('Invoice'[total_amount])
+		formatString: \€ #,0
+		lineageTag: df120cf8-a09f-5415-a6e1-66afea2f4476
+
+	measure 'Invoiced net EUR' = SUM('Invoice'[net_amount])
+		formatString: \€ #,0
+		lineageTag: d5ff6231-4d85-54bc-bbae-004f02c53e3e
+
+	column Invoice
+		dataType: string
+		lineageTag: 0153873e-720d-5f06-886d-5a5e68cd1267
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d68f6740-ffb2-5bb0-a69e-a38f8629d51b
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column contract_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9252b00e-99ee-5a9e-ae8b-81b4a59eaa34
+		summarizeBy: none
+		sourceColumn: contract_key
+
+	column supplier_key
+		dataType: string
+		isHidden
+		lineageTag: 0a3cd78a-b4d4-5713-b8c1-fdde3824cfe8
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18b7ab31-dad5-5c3a-8605-c46a77e4e78c
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Period start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0cf3e9f7-6626-5b3e-8f1d-0cbc4d1da4d5
+		summarizeBy: none
+		sourceColumn: Period start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Period end'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 82a11d2c-9591-508c-bf7d-1a7ae5c79de4
+		summarizeBy: none
+		sourceColumn: Period end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Reading type'
+		dataType: string
+		lineageTag: 3bba4957-d28f-5f9e-9db5-84f12789928e
+		summarizeBy: none
+		sourceColumn: Reading type
+
+	column net_amount
+		dataType: double
+		isHidden
+		lineageTag: 60ef9b1f-f68d-52ae-b461-69dad33799fa
+		summarizeBy: none
+		sourceColumn: net_amount
+
+	column vat_amount
+		dataType: double
+		isHidden
+		lineageTag: 5afdc02e-eb73-5d6a-890a-f8efab87b186
+		summarizeBy: none
+		sourceColumn: vat_amount
+
+	column total_amount
+		dataType: double
+		isHidden
+		lineageTag: 912d2c82-2f27-549d-afb1-de845a902872
+		summarizeBy: none
+		sourceColumn: total_amount
+
+	partition Invoice = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_invoice.parquet"))
+				in
+				    Source
+

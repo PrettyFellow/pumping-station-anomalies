@@ -1,0 +1,101 @@
+/// Grain: invoice line.
+table 'Invoice line'
+	lineageTag: e13061c9-f54f-5e16-80c9-cb54a76e4f2e
+
+	measure 'Invoice line EUR' = SUM('Invoice line'[amount])
+		formatString: \€ #,0.00
+		lineageTag: d546789f-95fc-5c4c-965a-11ecae21e85a
+
+	column Invoice
+		dataType: string
+		lineageTag: 88de3184-01bb-56e7-b469-e880ac5eaeee
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column line_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 929692d6-044b-578d-9d14-04dd9904d4d9
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 026ee1c3-5177-5775-8cdd-21c3b008e62a
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column contract_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b0c3f9cf-b2be-588f-ba84-2f25ab9b1631
+		summarizeBy: none
+		sourceColumn: contract_key
+
+	column supplier_key
+		dataType: string
+		isHidden
+		lineageTag: 78f3a1ca-2faf-5dd2-a772-b8833a90c2f8
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 26793dff-d494-5385-aaa0-9e437b1ecebe
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column tariff_period_key
+		dataType: string
+		isHidden
+		lineageTag: d7a3f9ce-cd24-51c1-9e37-f05fb8dd0962
+		summarizeBy: none
+		sourceColumn: tariff_period_key
+
+	column 'Line type'
+		dataType: string
+		lineageTag: f694636a-0642-51a8-ab0a-34107a169ae1
+		summarizeBy: none
+		sourceColumn: Line type
+
+	column Unit
+		dataType: string
+		lineageTag: 7696db5a-a058-5475-a3be-32c3545f2dce
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column quantity
+		dataType: double
+		isHidden
+		lineageTag: dc4a635b-8cc5-5a95-bd2e-1b5f4fccd9f2
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: double
+		isHidden
+		lineageTag: 120366c3-2171-5621-b0d2-c899ea2f50c2
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column amount
+		dataType: double
+		isHidden
+		lineageTag: 1bcbaccb-ba9d-5ae7-b9ca-15e8d05c0766
+		summarizeBy: none
+		sourceColumn: amount
+
+	partition 'Invoice line' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_invoice_line.parquet"))
+				in
+				    Source
+

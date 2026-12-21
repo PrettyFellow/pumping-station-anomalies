@@ -1,0 +1,102 @@
+/// Grain: pump x day. Running hours and efficiency.
+table 'Pump daily'
+	lineageTag: 0582e80e-047a-5e1c-8eea-05d802f822b3
+
+	measure 'Pump run hours' = SUM('Pump daily'[run_hours])
+		formatString: #,0
+		lineageTag: 654c7906-be33-520a-9adc-783ef370d82a
+
+	measure 'Pump starts' = SUM('Pump daily'[starts])
+		formatString: #,0
+		lineageTag: 5e7cb42e-da04-51e4-9f35-3ea408ed1b6b
+
+	measure 'Pump specific energy kWh/m3' = DIVIDE(SUM('Pump daily'[alone_kwh]), SUM('Pump daily'[alone_volume_m3]))
+		formatString: 0.000
+		lineageTag: 612702ed-9ad0-564b-a65e-ac50b37fd628
+
+	measure 'Pump pressure bar' = AVERAGE('Pump daily'[alone_avg_pressure_bar])
+		formatString: 0.00
+		lineageTag: 9f1fdec0-b5ad-5a21-b2b6-5ddbd339e57e
+
+	column pump_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 157e0583-bba8-5b4a-9ebd-fca15b4ef0e1
+		summarizeBy: none
+		sourceColumn: pump_key
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89ab5c94-932c-5c4e-ab37-19a10f0a688a
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54f6087c-2b69-5f09-8561-a12750531a4d
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column run_hours
+		dataType: double
+		isHidden
+		lineageTag: 298e06d1-fb1a-5540-9d8b-566727537029
+		summarizeBy: none
+		sourceColumn: run_hours
+
+	column starts
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eba7f207-2b87-5cb4-8482-facc6db1a9e5
+		summarizeBy: none
+		sourceColumn: starts
+
+	column alone_hours
+		dataType: double
+		isHidden
+		lineageTag: 5f511f59-717e-5d3b-8ec2-76b686755f05
+		summarizeBy: none
+		sourceColumn: alone_hours
+
+	column alone_volume_m3
+		dataType: double
+		isHidden
+		lineageTag: 3b6b4649-6cf3-521c-ae04-94614f6ef1c7
+		summarizeBy: none
+		sourceColumn: alone_volume_m3
+
+	column alone_kwh
+		dataType: double
+		isHidden
+		lineageTag: 0c1562eb-05bc-50f4-828f-35723a293339
+		summarizeBy: none
+		sourceColumn: alone_kwh
+
+	column alone_specific_energy_kwh_m3
+		dataType: double
+		isHidden
+		lineageTag: 595ed57d-300a-5bae-82a9-a0cb319c501b
+		summarizeBy: none
+		sourceColumn: alone_specific_energy_kwh_m3
+
+	column alone_avg_pressure_bar
+		dataType: double
+		isHidden
+		lineageTag: a2ede28c-c057-5ed0-985b-8315380d6cab
+		summarizeBy: none
+		sourceColumn: alone_avg_pressure_bar
+
+	partition 'Pump daily' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_pump_daily.parquet"))
+				in
+				    Source
+

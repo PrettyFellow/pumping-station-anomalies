@@ -1,0 +1,115 @@
+/// Calendar 2025 with Portuguese holidays.
+table Calendar
+	lineageTag: 350d6222-f52f-5c78-aecc-e0d1d876dc17
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49e2b1c2-849d-5e38-9d83-41441aac9f85
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: e7398a12-1e27-5b37-a802-21fa594ba255
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 451ad860-1f4b-58a5-8112-02a7bf51f707
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 0431a776-5fbc-5922-b23b-c075e53f77db
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Month number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ca79cc-4a3f-5fde-8b2f-5be3e6ea1906
+		summarizeBy: none
+		sourceColumn: Month number
+
+	column Month
+		dataType: string
+		lineageTag: 3def9113-16c5-5a2d-a92c-81e6b9f70881
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month number'
+
+	column 'Year-month'
+		dataType: string
+		lineageTag: 0b264ef1-0c4b-5472-987e-c75aaabd00a9
+		summarizeBy: none
+		sourceColumn: Year-month
+
+	column 'ISO week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82c0a159-4f23-59cc-906a-a420ed436078
+		summarizeBy: none
+		sourceColumn: ISO week
+
+	column 'Weekday number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54e00e57-4217-5c85-9ac4-b470554f6473
+		summarizeBy: none
+		sourceColumn: Weekday number
+
+	column Weekday
+		dataType: string
+		lineageTag: 72370cf4-50da-52c6-b500-f667321b0829
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday number'
+
+	column Weekend
+		dataType: boolean
+		lineageTag: 5162cb0e-042e-51d9-b600-233517a76621
+		summarizeBy: none
+		sourceColumn: Weekend
+
+	column Holiday
+		dataType: boolean
+		lineageTag: d6c0f2f6-1cd7-57aa-bb8d-5ffb2180f6f9
+		summarizeBy: none
+		sourceColumn: Holiday
+
+	column 'Holiday name'
+		dataType: string
+		lineageTag: a72ecab1-fa83-5e2f-9249-c2bd15ef8e6a
+		summarizeBy: none
+		sourceColumn: Holiday name
+
+	column 'Day type'
+		dataType: string
+		lineageTag: 21a46d9b-50aa-547c-bcc6-5cc59c917b68
+		summarizeBy: none
+		sourceColumn: Day type
+
+	column Season
+		dataType: string
+		lineageTag: cc538008-dde5-5aa7-a307-cbee69be381b
+		summarizeBy: none
+		sourceColumn: Season
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_date.parquet"))
+				in
+				    Source
+

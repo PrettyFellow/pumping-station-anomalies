@@ -1,0 +1,6 @@
+/// Folder with the Parquet files written by `pumpwatch export-bi`.
+expression DataFolder = "C:\Projects\pumping-station-anomalies\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4fc48bc6-77bd-5e0c-a8cd-7964ddc9ff60
+
+	annotation PBI_ResultType = Text
+

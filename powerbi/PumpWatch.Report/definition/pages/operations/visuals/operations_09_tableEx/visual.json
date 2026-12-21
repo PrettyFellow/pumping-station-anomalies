@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "operations_09_tableEx",
+  "position": {
+    "x": 788,
+    "y": 184,
+    "z": 9000,
+    "height": 260,
+    "width": 476,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Anomaly type"
+                    }
+                  },
+                  "Property": "Anomaly type"
+                }
+              },
+              "queryRef": "Anomaly type.Anomaly type",
+              "nativeQueryRef": "Anomaly type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Detection scorecard"
+                    }
+                  },
+                  "Property": "Incidents injected"
+                }
+              },
+              "queryRef": "Detection scorecard.Incidents injected",
+              "nativeQueryRef": "Incidents injected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Detection scorecard"
+                    }
+                  },
+                  "Property": "Incidents found"
+                }
+              },
+              "queryRef": "Detection scorecard.Incidents found",
+              "nativeQueryRef": "Incidents found"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Detection scorecard"
+                    }
+                  },
+                  "Property": "Recall"
+                }
+              },
+              "queryRef": "Detection scorecard.Recall",
+              "nativeQueryRef": "Recall"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Detection scorecard"
+                    }
+                  },
+                  "Property": "Avg delay days"
+                }
+              },
+              "queryRef": "Detection scorecard.Avg delay days",
+              "nativeQueryRef": "Avg delay days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Detection scorecard"
+                    }
+                  },
+                  "Property": "Found by IForest"
+                }
+              },
+              "queryRef": "Detection scorecard.Found by IForest",
+              "nativeQueryRef": "Found by IForest"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detection scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

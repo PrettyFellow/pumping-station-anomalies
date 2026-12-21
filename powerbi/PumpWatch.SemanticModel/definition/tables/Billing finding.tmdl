@@ -1,0 +1,84 @@
+/// Grain: billing error found by the SQL audit.
+table 'Billing finding'
+	lineageTag: a0d137cf-33c7-5f8e-bc89-1c53dbebe8c9
+
+	measure 'Billing findings' = COUNTROWS('Billing finding')
+		formatString: #,0
+		lineageTag: a6339911-f56e-5fc8-abd7-44760d850bb2
+
+	measure 'EUR at stake' = SUM('Billing finding'[amount_at_stake_eur])
+		formatString: \€ #,0
+		lineageTag: 36aeb411-9fd0-504d-9ed2-6dc230551cc5
+
+	measure 'EUR at stake % of invoiced' = DIVIDE([EUR at stake], [Invoiced EUR])
+		formatString: 0.0%
+		lineageTag: 48d9808f-e6c9-54dc-97f5-750c0a3fd66b
+
+	column Invoice
+		dataType: string
+		lineageTag: 144f8db6-4be2-5585-98a0-142f670d91b0
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column station_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: df29df44-52d2-525c-ab1c-4df074a7022c
+		summarizeBy: none
+		sourceColumn: station_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55e4fe46-0ca7-5fd2-96cd-36fbf8e8dbad
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column anomaly_type_key
+		dataType: string
+		isHidden
+		lineageTag: 3fe473a5-6019-5d4d-9d04-bdf1a1baecb8
+		summarizeBy: none
+		sourceColumn: anomaly_type_key
+
+	column 'Period start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f07d1d9e-d05f-5c48-9339-972d8cc7e7b2
+		summarizeBy: none
+		sourceColumn: Period start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Period end'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f4d179b0-4c01-5a95-906f-19ae3040b6ae
+		summarizeBy: none
+		sourceColumn: Period end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Detail
+		dataType: string
+		lineageTag: cc18ef6a-6fdc-5f3d-94eb-20e151758143
+		summarizeBy: none
+		sourceColumn: Detail
+
+	column amount_at_stake_eur
+		dataType: double
+		isHidden
+		lineageTag: 17bf7320-6f8f-5c5d-9a38-4a3087ab0ec4
+		summarizeBy: none
+		sourceColumn: amount_at_stake_eur
+
+	partition 'Billing finding' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_billing_finding.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "billing_10_tableEx",
+  "position": {
+    "x": 16,
+    "y": 456,
+    "z": 10000,
+    "height": 248,
+    "width": 1248,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Billing finding"
+                    }
+                  },
+                  "Property": "Invoice"
+                }
+              },
+              "queryRef": "Billing finding.Invoice",
+              "nativeQueryRef": "Invoice"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Station"
+                    }
+                  },
+                  "Property": "Station"
+                }
+              },
+              "queryRef": "Station.Station",
+              "nativeQueryRef": "Station"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Anomaly type"
+                    }
+                  },
+                  "Property": "Anomaly type"
+                }
+              },
+              "queryRef": "Anomaly type.Anomaly type",
+              "nativeQueryRef": "Anomaly type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Billing finding"
+                    }
+                  },
+                  "Property": "Period start"
+                }
+              },
+              "queryRef": "Billing finding.Period start",
+              "nativeQueryRef": "Period start"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Billing finding"
+                    }
+                  },
+                  "Property": "Detail"
+                }
+              },
+              "queryRef": "Billing finding.Detail",
+              "nativeQueryRef": "Detail"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Billing finding"
+                    }
+                  },
+                  "Property": "EUR at stake"
+                }
+              },
+              "queryRef": "Billing finding.EUR at stake",
+              "nativeQueryRef": "EUR at stake"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Anomaly type"
+                    }
+                  },
+                  "Property": "Recommended action"
+                }
+              },
+              "queryRef": "Anomaly type.Recommended action",
+              "nativeQueryRef": "Recommended action"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Billing finding"
+                  }
+                },
+                "Property": "EUR at stake"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Billing findings'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

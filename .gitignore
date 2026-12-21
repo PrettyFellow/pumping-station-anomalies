@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
-data/
+/data/
 dbt/target/
 dbt/logs/
 dbt/dbt_packages/
@@ -12,3 +12,7 @@ spark-warehouse/
 metastore_db/
 derby.log
 *.egg-info/
+
+# Power BI Desktop local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

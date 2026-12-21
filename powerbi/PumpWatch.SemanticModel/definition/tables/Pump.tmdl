@@ -1,0 +1,76 @@
+/// Pumps with their rated duty point.
+table Pump
+	lineageTag: d6b96059-9270-5e80-aa97-305fd277e50e
+
+	column PumpKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ef270f3-153d-5936-8de0-ed3970085540
+		summarizeBy: none
+		sourceColumn: PumpKey
+
+	column Pump
+		dataType: string
+		lineageTag: 82121c5a-ed85-594a-a33b-fef99b0ed394
+		summarizeBy: none
+		sourceColumn: Pump
+
+	column 'Pump station'
+		dataType: string
+		lineageTag: 3a6b81c5-6508-5f78-9e5d-ca25e03d5ae8
+		summarizeBy: none
+		sourceColumn: Pump station
+
+	column 'Pump code'
+		dataType: string
+		lineageTag: fd7b21e0-5081-5ac6-bc0a-af628dd764aa
+		summarizeBy: none
+		sourceColumn: Pump code
+
+	column 'Default role'
+		dataType: string
+		lineageTag: 10406901-4917-5687-9649-d77effe47359
+		summarizeBy: none
+		sourceColumn: Default role
+
+	column 'Rated flow m3/h'
+		dataType: int64
+		formatString: 0
+		lineageTag: 22264c49-6512-538c-aa05-eac88aecdd4e
+		summarizeBy: none
+		sourceColumn: Rated flow m3/h
+
+	column 'Rated head m'
+		dataType: int64
+		formatString: 0
+		lineageTag: 367dcb3b-ca82-513d-b3c6-e37d15f06524
+		summarizeBy: none
+		sourceColumn: Rated head m
+
+	column 'Rated efficiency'
+		dataType: double
+		lineageTag: 6d9c69a3-7c63-5626-8226-4b8f71f5010e
+		summarizeBy: none
+		sourceColumn: Rated efficiency
+
+	column 'Motor kW'
+		dataType: double
+		lineageTag: 6fffa0db-f85a-55af-b19a-83395e9c5d79
+		summarizeBy: none
+		sourceColumn: Motor kW
+
+	column 'Rated kWh/m3'
+		dataType: double
+		lineageTag: 199dde48-ec5c-5469-9af0-0dcfa6970743
+		summarizeBy: none
+		sourceColumn: Rated kWh/m3
+
+	partition Pump = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_pump.parquet"))
+				in
+				    Source
+

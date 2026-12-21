@@ -1,0 +1,81 @@
+/// Supply contracts, SCD type 2 versions.
+table Contract
+	lineageTag: 427c0984-7489-52b9-9c3f-8c6195fb2557
+
+	column ContractKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c26b2e9-a61a-55b7-ab74-4b64cd7432b1
+		summarizeBy: none
+		sourceColumn: ContractKey
+
+	column Contract
+		dataType: string
+		lineageTag: da40c9cb-f2af-54b8-b011-1f2e7c7a64ac
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column 'Contract station'
+		dataType: string
+		lineageTag: 9df54ff3-2588-502a-85f4-bf99ce6a9463
+		summarizeBy: none
+		sourceColumn: Contract station
+
+	column 'Contract supplier'
+		dataType: string
+		lineageTag: 61b01bb4-3df5-5e02-b80d-32f628c08824
+		summarizeBy: none
+		sourceColumn: Contract supplier
+
+	column Pricing
+		dataType: string
+		lineageTag: eed61bc1-a8dc-54e8-8749-de08824f1567
+		summarizeBy: none
+		sourceColumn: Pricing
+
+	column 'Contracted power kW'
+		dataType: double
+		lineageTag: 98d81506-a64b-53f7-b755-3e70dc37eda8
+		summarizeBy: none
+		sourceColumn: Contracted power kW
+
+	column 'Valid from'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5827c8f0-2171-5d2f-8e8e-202bd7f13c65
+		summarizeBy: none
+		sourceColumn: Valid from
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valid to'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 964a7467-2ee2-5704-a748-77a1e58e654a
+		summarizeBy: none
+		sourceColumn: Valid to
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Current version'
+		dataType: boolean
+		lineageTag: e4280ea8-76c5-509e-b7e3-15b0aba039d4
+		summarizeBy: none
+		sourceColumn: Current version
+
+	column Version
+		dataType: int64
+		formatString: 0
+		lineageTag: 10256a3c-bb04-5622-979d-682a69372630
+		summarizeBy: none
+		sourceColumn: Version
+
+	partition Contract = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_contract.parquet"))
+				in
+				    Source
+
